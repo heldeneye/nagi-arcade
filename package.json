@@ -1,0 +1,20 @@
+{
+  "name": "nagi-arcade",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "bake": "node tools/bake.mjs",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": { "three": "0.172.0" },
+  "devDependencies": {
+    "vite": "7.3.8",
+    "playwright": "1.66.0",
+    "sharp": "0.35.6",
+    "vite-plugin-singlefile": "2.3.4"
+  }
+}

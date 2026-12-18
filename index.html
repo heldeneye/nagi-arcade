@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="color-scheme" content="light">
+    <link rel="stylesheet" href="./src/style.css">
+    <meta name="description" content="Step inside a seaside arcade on a rainy night. Walk up to any of three vintage cabinets and play.">
+    <link rel="icon" href="data:,">
+    <title>Nagi Arcade</title>
+  </head>
+  <body>
+    <main id="room">
+      <canvas id="view" tabindex="0" aria-label="Nagi Arcade. Move with WASD and drag to look around. Press E to play at a cabinet."></canvas>
+      <div id="loading" role="status">
+        <div class="loading-title">Nagi Arcade</div>
+        <div id="loadline"></div>
+      </div>
+      <section id="hud" aria-label="Arcade controls" hidden>
+        <div id="hint" class="hint">
+          <span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> Move
+          <span class="rule"></span>
+          <svg viewBox="0 0 24 24"><rect x="5" y="1.8" width="14" height="20.4" rx="7"/><path d="M12 6v4"/></svg> Drag to look around
+        </div>
+        <div id="touch-hint" class="hint">Swipe to look. Pinch to zoom.</div>
+        <button id="play" hidden>
+          <svg viewBox="0 0 20 20"><path d="M5.5 3.7a1 1 0 0 1 1.52-.87l10.2 6.32a1 1 0 0 1 0 1.7l-10.2 6.32a1 1 0 0 1-1.52-.87Z"/></svg>
+          <span>Play</span><kbd>E</kbd>
+        </button>
+        <button id="fit" type="button" hidden>Fit screen</button>
+        <div id="gamebar" hidden>
+          <span id="guide"></span>
+          <button id="leave" aria-label="Exit game"><kbd>Esc</kbd> Exit</button>
+        </div>
+        <div id="touch" hidden>
+          <div
+            id="stick"
+            role="group"
+            aria-label="Move with the joystick."
+          ></div>
+          <div id="zoom" role="group" aria-label="Camera zoom">
+            <button type="button" aria-label="Zoom in">
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h12M8 2v12" /></svg>
+            </button>
+            <div
+              id="slider"
+              role="slider"
+              aria-label="Zoom level"
+              tabindex="0"
+              aria-orientation="vertical"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            ></div>
+            <button type="button" aria-label="Zoom out">
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h12" /></svg>
+            </button>
+          </div>
+        </div>
+        <button id="action" class="round" hidden>Jump</button>
+        <div id="message" role="status" aria-live="polite"></div>
+      </section>
+      <div id="paused" role="status" hidden>Paused</div>
+    </main>
+    <footer>
+      <div class="brand">
+        <strong>Nagi Arcade.</strong>
+        <a href="https://github.com/heldeneye/nagi-arcade" target="_blank" rel="noopener" title="Nagi Arcade on GitHub" aria-label="Nagi Arcade on GitHub"><svg viewBox="0 0 24 24"><path d="M12 .7a11.6 11.6 0 0 0-3.68 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.79 2.73 1.27 3.4.97.11-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.48.11-3.08 0 0 .98-.31 3.19 1.19a11.1 11.1 0 0 1 5.81 0c2.21-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.79.11 3.08a4.5 4.5 0 0 1 1.2 3.12c0 4.45-2.72 5.43-5.3 5.72.42.36.79 1.06.79 2.15v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
+        <a href="https://x.com/heldeneye" target="_blank" rel="noopener" title="@heldeneye on X" aria-label="@heldeneye on X"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 2h6.3l5 6.8L19.3 2H22l-7.5 8.4L22.7 22h-6.3l-5.6-7.7L4 22H1.3l8.2-9.4zm3.6 1.8 11.7 16.4h1.9L7.4 3.8z"/></svg></a>
+      </div>
+      <div class="controls" id="controls" hidden>
+        <div id="settings">
+          <button type="button" id="settings-button" aria-label="Settings" title="Settings"
+            aria-expanded="false" aria-controls="settings-panel">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <path d="M3 6.5h3m5 0h10M3 17.5h10m5 0h3" />
+              <circle cx="8.5" cy="6.5" r="2.5" />
+              <circle cx="15.5" cy="17.5" r="2.5" />
+            </svg>
+          </button>
+          <div id="settings-panel" hidden>
+            <label>
+              <span>Head bob<small>Camera movement while walking</small></span>
+              <input id="bob" type="checkbox" role="switch" aria-label="Head bob" autocomplete="off" checked>
+            </label>
+            <label>
+              <span>Sound<small>Room ambience and game audio</small></span>
+              <input id="sound" type="checkbox" role="switch" aria-label="Sound" aria-keyshortcuts="M" autocomplete="off" checked>
+            </label>
+            <div class="options">
+              <button id="help" type="button" aria-expanded="false" aria-controls="instructions" aria-keyshortcuts="H">Controls</button>
+              <button id="fullscreen" type="button" aria-pressed="false" aria-keyshortcuts="F">Full screen</button>
+            </div>
+            <div id="instructions" hidden>
+              <p>Walk up to a cabinet and select <strong>Play</strong>.</p>
+              <dl>
+                <dt>Move</dt><dd>W A S D</dd>
+                <dt>Look</dt><dd>Drag or arrow keys</dd>
+                <dt>Play</dt><dd>E or Enter</dd>
+                <dt>Pause or resume</dt><dd>P</dd>
+                <dt>Exit game</dt><dd>Esc</dd>
+                <dt>Retry</dt><dd>Space</dd>
+              </dl>
+              <p class="touch-tip">Move with the left stick and swipe to look around. Pinch or use the scale on the right to zoom. In a game, use the stick and the red action button.</p>
+            </div>
+            <a class="privacy" href="?privacy" target="_blank" rel="noopener">
+              Privacy
+              <svg aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12 12 4M4.5 4H12v7.5" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <button type="button" id="pause" aria-label="Pause" title="Pause (P)" aria-keyshortcuts="P">
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor">
+            <path class="pause-icon" d="M4 2h4v16H4zm8 0h4v16h-4z"/>
+            <path class="play-icon" d="M4 3Q4 1 6 2L18 9Q19 10 18 11L6 18Q4 19 4 17Z"/>
+          </svg>
+        </button>
+      </div>
+    </footer>
+    <article id="privacy" hidden>
+      <a href="?">Nagi Arcade</a>
+      <h1>Privacy</h1>
+      <h2>Playing the game</h2>
+      <p>You can play without an account. Nagi Arcade uses your browser’s local storage to keep
+        high scores for each cabinet and remember your sound and head bob settings on this device.</p>
+      <p>Clear the game’s site data in your browser to reset these scores and settings.</p>
+      <h2>External links</h2>
+      <p>The GitHub icon opens the game’s source code. The X icon opens the creator’s profile. The game only contacts these sites if you follow their links.</p>
+    </article>
+    <script type="module">
+      // A direct double-click on the source page also opens the portable
+      // build. Vite defines import.meta.env and bundles the actual game.
+      if (!import.meta.env?.MODE) location.replace('./dist/index.html' + location.search)
+      else if (new URLSearchParams(location.search).has('privacy')) {
+        document.title = 'Privacy · Nagi Arcade'
+        const privacy = document.getElementById('privacy')
+        document.body.replaceChildren(privacy)
+        document.body.className = 'privacy-page'
+        privacy.hidden = false
+      } else import('./src/main.js')
+    </script>
+  </body>
+</html>

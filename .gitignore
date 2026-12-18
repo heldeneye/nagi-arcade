@@ -1,0 +1,17 @@
+node_modules/
+.build/
+dist/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+coverage/
+*.zip
+*.mp4
+
+# Local production notes and concept artwork
+README.ko.md
+docs/ART.md
+docs/PLAN.md
+docs/concept.jpg
