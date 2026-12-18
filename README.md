@@ -1,14 +1,14 @@
 # Nagi Arcade
 
-[**Download the game**](https://github.com/heldeneye/nagi-arcade/releases/latest/download/Nagi-Arcade.html) · Open the HTML file in your browser to play offline.
+[**Play in your browser**](https://nagi-arcade.pages.dev/) · [Download for offline play](https://github.com/heldeneye/nagi-arcade/releases/latest/download/Nagi-Arcade.html)
 
 Step out of the rain and into a tiny seaside arcade. Watch the harbor lights through the window, then pull up to one of three vintage cabinets. Each game runs on its own curved CRT, right where you’re standing.
 
 ## Preview
 
-[![Three arcade cabinets under paper lanterns beside a rain-streaked window](docs/nagi-arcade.jpg)](https://github.com/heldeneye/nagi-arcade/releases/latest)
+https://github.com/user-attachments/assets/25f5815b-f249-48a9-8b9a-b67717ee1ef3
 
-[Download the 30-second gameplay video](https://github.com/heldeneye/nagi-arcade/releases/download/v1.0.0/Nagi-Arcade-30s.mp4)
+[![Three arcade cabinets under paper lanterns beside a rain-streaked window](docs/nagi-arcade.jpg)](https://nagi-arcade.pages.dev/)
 
 ## Controls
 
@@ -26,7 +26,9 @@ Step out of the rain and into a tiny seaside arcade. Watch the harbor lights thr
 
 ## Run locally
 
-Use Node.js 24 and a browser that supports WebGL 2.
+For offline play, download `Nagi-Arcade.html` and open it in a browser that supports WebGL 2.
+
+To run from source, use Node.js 24.
 
 ```sh
 npm ci
